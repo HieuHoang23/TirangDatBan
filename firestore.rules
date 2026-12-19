@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Tài khoản quản trị = email của user "admin" tạo trong Firebase Authentication
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['admin@tirangdatban.app'];
+    }
+
+    // Phiếu đặt bàn (có tên, SĐT): khách chỉ được TẠO, chỉ quản trị mới đọc/sửa
+    match /bookings/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['id','date','time','table','area','capacity','guests','name','phone',
+             'social','member','note','agree','status','created'])
+        && request.resource.data.id == id
+        && request.resource.data.status == 'Chờ xác nhận'
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.guests is int
+        && request.resource.data.guests >= 1 && request.resource.data.guests <= 70
+        && (!('note' in request.resource.data)
+            || (request.resource.data.note is string && request.resource.data.note.size() <= 500));
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Bàn đã giữ (không có thông tin khách): ai cũng xem được để biết bàn nào còn trống
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['date','table','time','bookingId','start'])
+        && existsAfter(/databases/$(database)/documents/bookings/$(request.resource.data.bookingId));
+      allow update, delete: if isAdmin();
+    }
+  }
+}
