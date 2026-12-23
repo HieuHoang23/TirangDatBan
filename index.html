@@ -6,8 +6,11 @@
 <meta name="theme-color" content="#38261e">
 <title>Ti-răng Cafe &amp; Brunch · Đặt bàn</title>
 <meta name="description" content="Chọn ngày, giờ và bàn còn trống tại Ti-răng Cafe & Brunch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@100..900&family=Montagu+Slab:wght@100..700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#39291f;--sub:#756555;--brown:#714329;--line:#e5dbcb;--paper:#fffefa;--bg:#f7f3eb;--green:#315d46;--sage:#e6f0e4;--red:#9b3f32;--font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--display:Georgia,"Times New Roman",serif;color-scheme:light}
+:root{--ink:#39291f;--sub:#756555;--brown:#714329;--line:#e5dbcb;--paper:#fffefa;--bg:#f7f3eb;--green:#315d46;--sage:#e6f0e4;--red:#9b3f32;--font:"Anybody",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--display:"Montagu Slab",Georgia,"Times New Roman",serif;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);-webkit-text-size-adjust:100%}
@@ -28,7 +31,7 @@ header{background:#39271f;color:#fff5df}
 .bar,.logo,nav,.hotline,.page-title,.steps,.steps li,.fields,.control,.map-head,.time-top,.legend,.legend span,.counter>div,.seg,.aside-note,.textbtn,.filters,.admin-row,.row-actions{display:flex;align-items:center}
 .bar{min-height:80px;gap:48px}
 .logo{gap:12px;white-space:nowrap;color:#ecc48c}
-.logo span{color:#fff1d5;font:600 1.65rem/1.15 var(--display);letter-spacing:.075em;text-align:center}
+.logo span{color:#fff1d5;font:400 1.65rem/1.15 var(--display);letter-spacing:.075em;text-align:center}
 .logo small{display:block;color:#eacba1;letter-spacing:.19em;font:600 .625rem/1.6 var(--font);letter-spacing:.2em}
 nav{gap:26px;height:inherit;align-self:stretch;margin-left:auto}
 nav button{position:relative;height:100%;padding:0 4px;color:#e1cfbc;font-size:.94rem}
@@ -38,7 +41,7 @@ nav button[aria-current]:after{content:"";position:absolute;bottom:0;left:0;righ
 .hotline .i{color:#f0c488}
 .page-title,.map-head,.time-top{justify-content:space-between;gap:12px}
 .page-title{margin:29px 0 24px}
-h1,h2{font-family:sans-serif;letter-spacing:-.025em;line-height:1.2;font-weight:600}
+h1,h2{font-family:var(--display);letter-spacing:-.025em;line-height:1.2;font-weight:400}
 h1{font-size:clamp(1.9rem,3.05vw,2.45rem)}
 h2{font-size:1.55rem}
 .steps{list-style:none;padding:0;font-weight:550;color:var(--sub);font-size:.9rem;gap:13px}
@@ -335,6 +338,13 @@ footer span{margin:0 5px}
  .role-buttons{width:100%;gap:8px}
  .role-buttons button{flex:1;padding:9px}
 }
+.admin-row{flex-wrap:wrap}
+.edit-form{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.edit-form .extra,.edit-form .alert{grid-column:1/-1;margin:0}
+.tablephoto{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);scroll-margin-bottom:96px}
+.tablephoto img{display:block;width:100%;aspect-ratio:16/10;max-height:360px;object-fit:cover;background:#efe7d8}
+.tp-empty{padding:40px 16px;text-align:center;color:var(--sub);background:#efe7d8}
+.tablephoto figcaption{padding:11px 15px;font-weight:600;color:var(--brown)}
 </style>
 </head>
 <body>
@@ -430,6 +440,11 @@ footer span{margin:0 5px}
           <div id="mapAlert" class="alert" role="alert" hidden></div>
           <button id="retry" class="light" hidden>Tải lại sơ đồ</button>
           <div id="floorPlan"></div>
+          <figure id="tablePhoto" class="tablephoto" hidden>
+            <img id="tablePhotoImg" alt="" decoding="async">
+            <div id="tablePhotoEmpty" class="tp-empty" hidden>Chưa có ảnh cho bàn này</div>
+            <figcaption id="tablePhotoCap"></figcaption>
+          </figure>
           <div class="sr" id="selectedInfo" role="status"></div>
         </section>
       </div>
@@ -483,7 +498,7 @@ footer span{margin:0 5px}
  <path d="M70 23h219v7H70zM78 17h203v6H78z" fill="#daa46f"/><path d="M75 26h209M83 20h190"/>
  <path d="M86 39h186v24H86z" fill="#794934"/>
  <path d="M89 42h180v17H89z" stroke="#e4bc86" stroke-width=".8"/>
- <text x="179" y="55.5" fill="#fff1d0" text-anchor="middle" font-size="14.5" letter-spacing="2" stroke="none" font-family="Georgia,serif" font-weight="bold">TI-RĂNG</text>
+ <text x="179" y="55.5" fill="#fff1d0" text-anchor="middle" font-size="14.5" letter-spacing="2" stroke="none" font-family="'Montagu Slab',Georgia,serif" font-weight="400">TI-RĂNG</text>
  <path d="M99 50h27m108 0h26" stroke="#e4bc86"/>
  <path d="M79 73h202v12H79z" fill="url(#shade)"/>
  <use href="#win" transform="translate(91 75) scale(1.16 .91)"/>
@@ -619,15 +634,16 @@ footer span{margin:0 5px}
 </script>
 <script>
 // ====== DÁN firebaseConfig CỦA BẠN VÀO ĐÂY (Firebase Console > Project settings > Your apps) ======
+// URL Google Apps Script để gửi email khi có phiếu đặt bàn mới (xem hướng dẫn). Để nguyên nếu chưa dùng.
+window.NOTIFY_URL = "https://script.google.com/macros/s/AKfycbzCjwJ8wq6fWHAwziSwiDRPmoWuQpVOjG9vFg2W8FYNxrMTIRYsyqarIvJQjp0RFrXI/exec";
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyC5gF52nBIUW00LiRVMzdsnrx39ISzbYbI",
-  authDomain: "tirangdatban.firebaseapp.com",
-  databaseURL: "https://tirangdatban-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "tirangdatban",
-  storageBucket: "tirangdatban.firebasestorage.app",
-  messagingSenderId: "784674663186",
-  appId: "1:784674663186:web:cfb123d388c94d5b13a1cb",
-  measurementId: "G-39PQSJQ8S0"
+  apiKey: "AIzaSyDS4Q4RGJ11q91FY-A_XoDREYzOjIVH8oo",
+  authDomain: "tirangdatban-14192.firebaseapp.com",
+  projectId: "tirangdatban-14192",
+  storageBucket: "tirangdatban-14192.firebasestorage.app",
+  messagingSenderId: "469940919627",
+  appId: "1:469940919627:web:7dafd3f43c86f918d01cce",
+  measurementId: "G-DXXTE7Z5YT"
 };
 (function () {
   const c = window.FIREBASE_CONFIG;
@@ -660,6 +676,9 @@ const tables = [];
 const rowByTable = new Map();
 const pending='Chờ xác nhận', confirmed='Đã xác nhận', cancelled='Đã hủy';
 const key='tirang_bookings';
+// Ảnh bàn: đặt trong thư mục images/tables/, tên file = mã bàn (T01.jpg, T02.jpg...). Thử lần lượt các đuôi file bên dưới.
+const IMG_DIR='images/tables/', IMG_EXT=['jpg','jpeg','png','webp'];
+let photoFor='';
 let inMemory=false, memory=[], rows=[], loadedDay='', syncId=0;
 let step=1, time='', period=0, selected='', saving=false, adminOpen=false;
 let adminData=[], adminLoad=0, offset=0, attempt=null, loadError='', notice='', timeoutId;
@@ -741,6 +760,13 @@ async function api(path, data) {
       'Chưa tải được lịch đặt bàn. Kiểm tra kết nối và thử lại.');
   } finally { clearTimeout(timer); }
 }
+function notifyOwner(r) {
+  const u=window.NOTIFY_URL;
+  if (!u || u==='DAN_URL_APPS_SCRIPT') return;
+  try {
+    fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)}).catch(()=>{});
+  } catch (_) {}
+}
 const slotIds=(d,t,tb)=>{const s=mins(t),ids=[];for(let m=s;m<s+cafe.minutes;m+=30)ids.push(d+'_'+tb+'_'+m);return ids;};
 async function fbApi(path, data) {
   let k; try { k=await window.fbp; } catch (_) { throw err('Không tải được Firebase. Kiểm tra kết nối rồi thử lại.'); }
@@ -763,6 +789,7 @@ async function fbApi(path, data) {
         if (s0.exists() && s0.data().bookingId===data.id) return {id:data.id,status:pending};
         throw err('Bàn vừa được đặt. Vui lòng chọn bàn khác hoặc đổi giờ.',409);
       }
+      notifyOwner(rec);
       return {id:data.id,status:pending};
     }
     if (path==='admin') {
@@ -771,6 +798,23 @@ async function fbApi(path, data) {
       if (!data) {
         const snap=await f.getDocs(f.query(f.collection(db,'bookings'),f.where('date','>=',today(-1))));
         return {rows:snap.docs.map(x=>x.data())};
+      }
+      if (data.move) {
+        const tb=tableOf(data.table);
+        if (!tb) throw err('Bàn không tồn tại.');
+        await f.runTransaction(db, async tx=>{
+          const ref=f.doc(db,'bookings',data.id), cur=await tx.get(ref);
+          if (!cur.exists()) throw err('Yêu cầu không còn hiệu lực.',404);
+          const r=cur.data();
+          if (r.status===cancelled) throw err('Phiếu đã hủy, không thể đổi bàn.');
+          const oldIds=slotIds(r.date,r.time,r.table), newIds=slotIds(data.date,data.time,data.table);
+          const snaps=await Promise.all(newIds.map(id=>tx.get(f.doc(db,'slots',id))));
+          if (snaps.some(x=>x.exists() && x.data().bookingId!==data.id)) throw err('Bàn này đã có khách trong khung giờ đó. Vui lòng chọn bàn hoặc giờ khác.',409);
+          oldIds.filter(id=>!newIds.includes(id)).forEach(id=>tx.delete(f.doc(db,'slots',id)));
+          newIds.forEach((id,i)=>tx.set(f.doc(db,'slots',id),{date:data.date,table:data.table,time:data.time,bookingId:data.id,start:i===0}));
+          tx.update(ref,{date:data.date,time:data.time,table:data.table,area:tb.area,capacity:tb.capacity});
+        });
+        return {ok:true};
       }
       const ref=f.doc(db,'bookings',data.id), cur=await f.getDoc(ref);
       if (!cur.exists()) throw err('Yêu cầu không còn hiệu lực.',404);
@@ -883,6 +927,20 @@ function updateTicket() {
   txt('mobWhen',range(time)+(validQty()?' · '+qty()+' khách':''));
   txt('mobileSummary',item?'Bàn '+item.id+' · '+item.area+' · '+qty()+' khách\n'+formatDay(day())+' · '+range(time):'');
 }
+function showPhoto() {
+  const t=selectedTable(), fig=$('tablePhoto'), img=$('tablePhotoImg');
+  if (!t) { fig.hidden=true; img.removeAttribute('src'); photoFor=''; return; }
+  txt('tablePhotoCap','Bàn '+t.id+' · '+t.area+' · '+t.capacity+' chỗ');
+  if (photoFor===t.id) return;
+  photoFor=t.id; let n=0;
+  img.hidden=false; show('tablePhotoEmpty',false);
+  img.alt='Ảnh bàn '+t.id+' tại '+t.area;
+  const load=()=>{ img.src=IMG_DIR+t.id+'.'+IMG_EXT[n]; };
+  img.onerror=()=>{ if (++n<IMG_EXT.length) load(); else { img.hidden=true; show('tablePhotoEmpty',true); } };
+  load();
+  fig.hidden=false;
+  fig.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
 function renderMap() {
   const loaded=loadedDay===day() && !!day() && !loadError;
   const ready=loaded && future(time) && validQty();
@@ -915,6 +973,7 @@ function renderMap() {
   msg('mapInfo',info);
   msg('mapAlert',loadError||notice);
   show('retry',!!loadError);
+  showPhoto();
   updateTicket();
 }
 function setStep(value,move=true) {
@@ -1197,6 +1256,8 @@ function renderAdmin() {
       ok.onclick=()=>changeStatus(r,confirmed); actions.append(ok);
     }
     if(r.status!==cancelled) {
+      const edit=node('button','Sửa bàn','light');
+      edit.onclick=()=>openEdit(r,row); actions.append(edit);
       const cancel=node('button','Hủy bàn','danger');
       cancel.onclick=()=>changeStatus(r,cancelled); actions.append(cancel);
     }
@@ -1231,6 +1292,69 @@ async function changeStatus(r,status) {
     if (e.code===403) { adminData=[]; renderAdmin(); }
     msg('adminAlert',say(e));
   }
+}
+async function moveBooking(r,to) {
+  if (server) return api('admin',{id:r.id,move:true,date:to.date,time:to.time,table:to.table});
+  const tb=tableOf(to.table);
+  await writeLocal(list=>{
+    const cur=list.find(x=>x.id===r.id);
+    if (!cur || cur.status===cancelled) throw err('Yêu cầu không còn hiệu lực.');
+    if (list.some(x=>x.id!==r.id && x.date===to.date && x.table===to.table && x.status!==cancelled &&
+      Math.abs(mins(x.time)-mins(to.time))<cafe.minutes)) throw err('Bàn này đã có khách trong khung giờ đó.',409);
+    Object.assign(cur,{date:to.date,time:to.time,table:to.table,area:tb.area,capacity:tb.capacity});
+  });
+}
+function openEdit(r,row) {
+  const old=row.querySelector('.edit-form');
+  if (old) { old.remove(); return; }
+  const f=node('form',null,'edit-form'), slots=periods.flat();
+  const field=(label,el)=>{ const l=node('label',label); l.append(el); return l; };
+  const dsel=node('input'); dsel.type='date'; dsel.value=r.date; dsel.required=true;
+  const tsel=node('select'); slots.forEach(t=>tsel.add(new Option(range(t),t)));
+  tsel.value=slots.includes(r.time)?r.time:slots[0];
+  const bsel=node('select');
+  const info=node('p','','extra'), alert=node('div',null,'alert'); alert.hidden=true;
+  const save=node('button','Lưu thay đổi','primary'); save.type='submit';
+  const close=node('button','Đóng','light'); close.type='button'; close.onclick=()=>f.remove();
+  const fail=m=>{ alert.textContent=m; alert.hidden=!m; };
+  let seq=0;
+  async function fill() {
+    const n=++seq, d=dsel.value, t=tsel.value;
+    if (!d) return;
+    bsel.disabled=true; info.textContent='Đang kiểm tra bàn trống…'; fail('');
+    let recs=[];
+    try {
+      if (server) {
+        recs=(await api('availability?date='+encodeURIComponent(d))).rows;
+        if (d===r.date) { const i=recs.findIndex(x=>x.table===r.table && x.time===r.time); if (i>=0) recs.splice(i,1); }
+      } else recs=localList().filter(x=>x.date===d && x.id!==r.id);
+    } catch (e) { if (n===seq) { info.textContent=''; fail(say(e)); } return; }
+    if (n!==seq) return;
+    const keep=bsel.value||(d===r.date && t===r.time ? r.table : '');
+    bsel.replaceChildren(new Option('Chọn bàn…',''));
+    for (const tb of tables) {
+      const busy=occupied(recs,tb.id,t);
+      const o=new Option(tb.id+' · '+tb.area+' · '+tb.capacity+' chỗ'+(busy?' · đã có khách':tb.capacity<r.guests?' · nhỏ hơn số khách':''),tb.id);
+      o.disabled=busy; bsel.add(o);
+    }
+    bsel.value=keep; if (bsel.selectedOptions[0] && bsel.selectedOptions[0].disabled) bsel.value='';
+    bsel.disabled=false; info.textContent='Khách đặt '+r.guests+' người · hiện tại: '+r.table+' · '+r.time+' · '+formatDay(r.date);
+  }
+  dsel.onchange=tsel.onchange=fill;
+  f.onsubmit=async e=>{
+    e.preventDefault(); fail('');
+    if (!bsel.value) return fail('Vui lòng chọn bàn còn trống.');
+    if (dsel.value===r.date && tsel.value===r.time && bsel.value===r.table) { f.remove(); return; }
+    save.disabled=true;
+    try { await moveBooking(r,{date:dsel.value,time:tsel.value,table:bsel.value}); await loadAdmin(); }
+    catch (er) {
+      save.disabled=false;
+      if (er.code===403) { adminData=[]; renderAdmin(); return; }
+      fail(say(er));
+    }
+  };
+  f.append(field('Ngày',dsel),field('Giờ',tsel),field('Bàn',bsel),save,close,info,alert);
+  row.append(f); fill();
 }
 function exportCSV() {
   const list=renderAdmin();
